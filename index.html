@@ -1767,6 +1767,191 @@
       .no-furigana rt {
         display: none;
       }
+
+      /* ===== KANJI BANK ===== */
+      /* A base marked known keeps its ruby element but loses its reading, so only
+         the characters and words you have not met yet stay annotated. */
+      ruby.known rt {
+        display: none;
+      }
+
+      .kanji-btn {
+        font: inherit;
+        font-size: 13px;
+        line-height: 1;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid #b0c4d8;
+        background: #eef4f9;
+        color: #1a4a6a;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .kanji-btn:hover {
+        border-color: #2c6b9e;
+      }
+      .kanji-btn:focus-visible {
+        outline: 2px solid #2c6b9e;
+        outline-offset: 2px;
+      }
+      .kanji-btn[aria-pressed="true"] {
+        background: #2c6b9e;
+        border-color: #2c6b9e;
+        color: #fff;
+      }
+      .kanji-btn .cnt {
+        font-variant-numeric: tabular-nums;
+        opacity: 0.85;
+      }
+
+      .kanji-panel {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: none;
+        padding: 12px;
+        background: rgba(10, 20, 30, 0.45);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+      }
+      body.kanji-open .kanji-panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .kanji-sheet {
+        width: min(720px, 100%);
+        max-height: 86vh;
+        overflow: auto;
+        padding: 14px 16px 16px;
+        border-radius: 14px;
+        border: 1px solid #b0c4d8;
+        background: #ffffff;
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28);
+      }
+
+      .kanji-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      .kanji-head h2 {
+        margin: 0;
+        font-size: 16px;
+        color: #1a3a7a;
+      }
+      .kanji-close {
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 50%;
+        background: #eef4f9;
+        color: #1a4a6a;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .kanji-close:hover {
+        background: #dde5ed;
+      }
+
+      .kanji-sub {
+        margin: 0 0 12px;
+        font-size: 12.5px;
+        color: #5a7a8a;
+        line-height: 1.5;
+      }
+
+      .kanji-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+        gap: 6px;
+      }
+
+      .kanji-tile {
+        font: inherit;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 7px 3px 6px;
+        border-radius: 10px;
+        border: 1px solid #b0cce0;
+        background: #eef4f9;
+        color: #1a3a7a;
+        line-height: 1.15;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .kanji-tile:hover {
+        border-color: #2c6b9e;
+      }
+      .kanji-tile .k {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .kanji-tile .r {
+        font-size: 10.5px;
+        color: #8b1a1a;
+        min-height: 1em;
+      }
+      .kanji-tile[aria-pressed="true"] {
+        background: #2c6b9e;
+        border-color: #2c6b9e;
+        color: #ffffff;
+      }
+      .kanji-tile[aria-pressed="true"] .r {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .kanji-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 14px;
+        font-size: 12px;
+        color: #5a7a8a;
+        flex-wrap: wrap;
+      }
+      .kanji-foot button {
+        font: inherit;
+        font-size: 12px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid #b0c4d8;
+        background: #eef4f9;
+        color: #1a4a6a;
+        cursor: pointer;
+      }
+      .kanji-foot button:hover {
+        border-color: #2c6b9e;
+      }
+
+      @media (max-width: 560px) {
+        .kanji-grid {
+          grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+        }
+        .kanji-sheet {
+          max-height: 92vh;
+          padding: 12px 12px 14px;
+        }
+        .kanji-btn .cnt {
+          display: none;
+        }
+      }
       .show-translation .translation {
         display: block;
       }
@@ -1854,6 +2039,19 @@
           />
           <span class="slider-value" id="fontSizeDisplay">18</span>
         </div>
+
+        <span class="sep">|</span>
+
+        <button
+          type="button"
+          class="kanji-btn"
+          id="kanjiBtn"
+          aria-pressed="false"
+          aria-label="Kanji bank"
+          title="Kanji you know — their furigana hides everywhere"
+        >
+          漢 <span class="cnt" id="kanjiCount">0/0</span>
+        </button>
 
         <span class="sep">|</span>
 
@@ -3171,6 +3369,148 @@
         if (translationToggle) translationToggle.checked = startTranslation;
         body.classList.toggle("no-furigana", !startFurigana);
         body.classList.toggle("show-translation", startTranslation);
+
+        // ===== KANJI BANK =====
+        /* Marking a character or word known hides its furigana wherever it appears,
+           so knowledge accumulates once instead of line by line. Every base in the
+           reader panels is listed - single kanji and whole words alike - because the
+           glossary annotates compounds as compounds. */
+        (function kanjiBank() {
+          const KEY = "knownKanji";
+          const rubies = Array.prototype.slice.call(
+            document.querySelectorAll(".tab-panel ruby"),
+          );
+          const readings = {};
+
+          rubies.forEach(function (rb) {
+            const rt = rb.querySelector("rt");
+            let base = "";
+            Array.prototype.forEach.call(rb.childNodes, function (n) {
+              if (n.nodeType === 3) base += n.nodeValue;
+            });
+            base = base.replace(/\s+/g, "");
+            if (!base) return;
+            rb.setAttribute("data-k", base);
+            if (!readings[base] && rt) readings[base] = rt.textContent.trim();
+          });
+
+          const entries = Object.keys(readings).sort(function (a, b) {
+            return a.localeCompare(b, "ja");
+          });
+          if (!entries.length) return;
+
+          const known = {};
+          (Array.isArray(prefs[KEY]) ? prefs[KEY] : []).forEach(function (k) {
+            if (k) known[k] = true;
+          });
+
+          const btn = document.getElementById("kanjiBtn");
+          const countEl = document.getElementById("kanjiCount");
+
+          function knownCount() {
+            return entries.filter(function (k) {
+              return known[k];
+            }).length;
+          }
+
+          function apply() {
+            rubies.forEach(function (rb) {
+              const k = rb.getAttribute("data-k");
+              rb.classList.toggle("known", !!(k && known[k]));
+            });
+            if (countEl) {
+              countEl.textContent = knownCount() + "/" + entries.length;
+            }
+            const progress = panel.querySelector("#kanjiProgress");
+            if (progress) {
+              progress.textContent =
+                knownCount() + " of " + entries.length + " known";
+            }
+          }
+
+          const panel = document.createElement("div");
+          panel.className = "kanji-panel";
+          panel.setAttribute("aria-hidden", "true");
+          panel.innerHTML =
+            '<div class="kanji-sheet" role="dialog" aria-modal="true" aria-label="Kanji bank">' +
+            '<div class="kanji-head"><h2>漢 Kanji bank</h2>' +
+            '<button type="button" class="kanji-close" aria-label="Close">✕</button></div>' +
+            '<p class="kanji-sub">Tap a character or word you recognise — its furigana then hides everywhere ' +
+            "in the reader. <span id=\"kanjiProgress\"></span></p>" +
+            '<div class="kanji-grid"></div>' +
+            '<div class="kanji-foot"><button type="button" class="kanji-reset">Mark none known</button>' +
+            "<span>Saved on this device</span></div>" +
+            "</div>";
+          document.body.appendChild(panel);
+
+          const grid = panel.querySelector(".kanji-grid");
+
+          entries.forEach(function (k) {
+            const tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = "kanji-tile";
+            tile.setAttribute("data-k", k);
+            tile.setAttribute("aria-pressed", known[k] ? "true" : "false");
+            const big = document.createElement("span");
+            big.className = "k";
+            big.textContent = k;
+            const small = document.createElement("span");
+            small.className = "r";
+            small.textContent = readings[k] || "";
+            tile.appendChild(big);
+            tile.appendChild(small);
+            tile.addEventListener("click", function () {
+              if (known[k]) delete known[k];
+              else known[k] = true;
+              tile.setAttribute("aria-pressed", known[k] ? "true" : "false");
+              apply();
+              savePrefs({ knownKanji: Object.keys(known) });
+            });
+            grid.appendChild(tile);
+          });
+
+          function openPanel() {
+            document.body.classList.add("kanji-open");
+            panel.setAttribute("aria-hidden", "false");
+            if (btn) btn.setAttribute("aria-pressed", "true");
+          }
+          function closePanel() {
+            document.body.classList.remove("kanji-open");
+            panel.setAttribute("aria-hidden", "true");
+            if (btn) btn.setAttribute("aria-pressed", "false");
+          }
+
+          if (btn) {
+            btn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (document.body.classList.contains("kanji-open")) closePanel();
+              else openPanel();
+            });
+          }
+          panel
+            .querySelector(".kanji-close")
+            .addEventListener("click", closePanel);
+          panel.addEventListener("click", function (e) {
+            if (e.target === panel) closePanel();
+          });
+          panel
+            .querySelector(".kanji-reset")
+            .addEventListener("click", function () {
+              Object.keys(known).forEach(function (k) {
+                delete known[k];
+              });
+              Array.prototype.forEach.call(grid.children, function (t) {
+                t.setAttribute("aria-pressed", "false");
+              });
+              apply();
+              savePrefs({ knownKanji: [] });
+            });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closePanel();
+          });
+
+          apply();
+        })();
 
         // ===== TABS =====
         const headerEl = document.getElementById("stickyHeader");
