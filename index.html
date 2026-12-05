@@ -2007,6 +2007,71 @@
         max-width: 9rem;
       }
       .voice-picker select:disabled { opacity: 0.55; }
+    
+      /* ===== HEADER ROWS ===== */
+      .sticky-header {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        width: 100%;
+      }
+
+      .header-row-title .header-title {
+        align-items: center;
+        text-align: center;
+      }
+
+      .antonio-signature {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        margin-left: 0;
+      }
+
+      /* The one band that stays: the toggles you reach for mid-sentence. */
+      .reading-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        justify-content: center;
+        background: #ffffff;
+        border-bottom: 2px solid #b0c4d8;
+        margin-bottom: 0;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .reading-bar.is-stuck {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .stuck-sentinel {
+        height: 1px;
+      }
+
+      @media (max-width: 720px) {
+        .reading-bar {
+          gap: 4px 8px;
+          padding-top: 6px;
+          padding-bottom: 6px;
+        }
+        .reading-bar .en-label {
+          display: none;
+        }
+        .header-row-audio {
+          gap: 6px 8px;
+        }
+      }
     </style>
 
     <noscript>
@@ -2018,48 +2083,25 @@
           display: inline-flex !important;
         }
       
+      
       </style>
     </noscript>
   </head>
   <body>
     <!-- ===== STICKY HEADER ===== -->
     <div class="sticky-header" id="stickyHeader">
-      <div class="header-title">
-        <span class="ja"
-          >🎣 <ruby>魚<rt>さかな</rt></ruby
-          >つり</span
-        >
-        <span class="en">(Fishing)</span>
+      <div class="header-row header-row-title">
+        <div class="header-title">
+          <span class="ja"
+            >🎣 <ruby>魚<rt>さかな</rt></ruby
+            >つり</span
+          >
+          <span class="en">(Fishing)</span>
+        </div>
       </div>
 
-      <div class="controls-group">
-        <div class="control-item">
-          <label>
-            <input type="checkbox" id="furiganaToggle" checked />
-            <span
-              ><ruby>振<rt>ふ</rt></ruby
-              >り<ruby>仮名<rt>がな</rt></ruby
-              ><span class="en-label">(Furigana)</span></span
-            >
-          </label>
-        </div>
-
-        <span class="sep">|</span>
-
-        <div class="control-item">
-          <label>
-            <input type="checkbox" id="translationToggle" />
-            <span
-              ><ruby>翻<rt>ほん</rt></ruby
-              ><ruby>訳<rt>やく</rt></ruby
-              ><span class="en-label">(Translation)</span></span
-            >
-          </label>
-        </div>
-
-        <span class="sep">|</span>
-
-        <!-- ===== FONT SIZE SLIDER ===== -->
+      <!-- Setup: font size and the PDF -->
+      <div class="header-row header-row-setup">
         <div class="font-slider-wrap">
           <span class="slider-icon">🔤</span>
           <input
@@ -2076,38 +2118,6 @@
 
         <span class="sep">|</span>
 
-        <button
-          type="button"
-          class="kanji-btn"
-          id="kanjiBtn"
-          aria-pressed="false"
-          aria-label="Kanji bank"
-          title="Kanji you know — their furigana hides everywhere"
-        >
-          漢 <span class="cnt" id="kanjiCount">0/0</span>
-        </button>
-
-        <span class="sep">|</span>
-
-        <span class="sep">|</span>
-
-        <div class="control-item">
-          <label title="Click any sentence in the reader to hear it">
-            <input type="checkbox" id="tapTtsToggle" />
-            <span>🔊<span class="en-label">(Speak on tap)</span></span>
-          </label>
-        </div>
-
-        <span class="sep">|</span>
-
-        <label class="voice-picker" title="Speech voice">
-          <span>🗣</span>
-          <select id="voiceSelect" aria-label="Speech voice"></select>
-        </label>
-
-        <span class="sep">|</span>
-
-        <!-- PDF Link -->
         <a
           href="Reader-Fishing-Malaysia.pdf"
           class="pdf-link"
@@ -2118,33 +2128,86 @@
         </a>
       </div>
 
-      <!-- ===== AUDIO WRAP ===== -->
-      <div class="audio-wrap">
-        <span class="audio-label">🎧</span>
-        <audio
-          id="audioPlayer"
-          controls
-          preload="metadata"
-          style="min-width: 50px"
-        >
-          <source src="Reader-Fishing-Malaysia.mp4" type="audio/mp4" />
-          Your browser does not support the audio element.
-        </audio>
+      <!-- Listening: tap-to-speak, voice, player -->
+      <div class="header-row header-row-audio">
+        <div class="control-item">
+          <label title="Click any sentence in the reader to hear it">
+            <input type="checkbox" id="tapTtsToggle" />
+            <span>🔊<span class="en-label">(Speak on tap)</span></span>
+          </label>
+        </div>
 
-        <!-- Speed Dropdown -->
-        <select class="speed-select" id="speedSelect">
-          <option value="0.75">0.75×</option>
-          <option value="1" selected>1×</option>
-          <option value="1.25">1.25×</option>
-        </select>
+        <label class="voice-picker" title="Speech voice">
+          <span>🗣</span>
+          <select id="voiceSelect" aria-label="Speech voice"></select>
+        </label>
+
+        <div class="audio-wrap">
+          <span class="audio-label">🎧</span>
+          <audio
+            id="audioPlayer"
+            controls
+            preload="metadata"
+            style="min-width: 50px"
+          >
+            <source src="Reader-Fishing-Malaysia.mp4" type="audio/mp4" />
+            Your browser does not support the audio element.
+          </audio>
+
+          <select class="speed-select" id="speedSelect">
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+          </select>
+        </div>
       </div>
 
-      <!-- ===== BRAND MARK (top right) ===== -->
       <img
         src="antonio-badge-96.png"
         alt="ACG Applications"
         class="antonio-signature"
       />
+    </div>
+    <div class="stuck-sentinel" id="stuckSentinel" aria-hidden="true"></div>
+
+    <!-- ===== READING BAR (sticks while you read) ===== -->
+    <div class="controls-group reading-bar" id="readingBar">
+      <div class="control-item">
+        <label>
+          <input type="checkbox" id="furiganaToggle" checked />
+          <span
+            ><ruby>振<rt>ふ</rt></ruby
+            >り<ruby>仮名<rt>がな</rt></ruby
+            ><span class="en-label">(Furigana)</span></span
+          >
+        </label>
+      </div>
+
+      <span class="sep">|</span>
+
+      <div class="control-item">
+        <label>
+          <input type="checkbox" id="translationToggle" />
+          <span
+            ><ruby>翻<rt>ほん</rt></ruby
+            ><ruby>訳<rt>やく</rt></ruby
+            ><span class="en-label">(Translation)</span></span
+          >
+        </label>
+      </div>
+
+      <span class="sep">|</span>
+
+      <button
+        type="button"
+        class="kanji-btn"
+        id="kanjiBtn"
+        aria-pressed="false"
+        aria-label="Kanji bank"
+        title="Kanji you know — their furigana hides everywhere"
+      >
+        漢 <span class="cnt" id="kanjiCount">0/0</span>
+      </button>
     </div>
 
     <!-- ===== TABS ===== -->
@@ -3945,6 +4008,21 @@
             }, sentence);
           });
         }
+
+        // ===== STUCK SHADOW =====
+        // A one-pixel sentinel above the bar is what actually scrolls away; the
+        // bar itself never changes height, so nothing reflows as it sticks.
+        (function stuckShadow() {
+          const bar = document.getElementById("readingBar");
+          const sentinel = document.getElementById("stuckSentinel");
+          if (!bar || !sentinel || !("IntersectionObserver" in window)) return;
+          new IntersectionObserver(
+            function (entries) {
+              bar.classList.toggle("is-stuck", !entries[0].isIntersecting);
+            },
+            { threshold: 0 },
+          ).observe(sentinel);
+        })();
 
         function speakAllItems() {
           if (isSpeaking) {
