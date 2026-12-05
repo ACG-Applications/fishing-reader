@@ -1,7 +1,7 @@
 // ===== SERVICE WORKER =====
 // Fishing Graded Japanese Readers - Offline Support
 
-const CACHE_NAME = 'jp-readers-v16';
+const CACHE_NAME = 'jp-readers-v17';
 const ASSETS = [
   './',
   './index.html',
