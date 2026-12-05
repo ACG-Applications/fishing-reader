@@ -1,10 +1,11 @@
 // ===== SERVICE WORKER =====
 // Fishing Graded Japanese Readers - Offline Support
 
-const CACHE_NAME = 'jp-readers-v13';
+const CACHE_NAME = 'jp-readers-v14';
 const ASSETS = [
   './',
   './index.html',
+  './voice.js',
   './manifest.json',
   './offline.html',
   './antonio-badge-96.png',

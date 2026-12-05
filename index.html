@@ -1974,6 +1974,39 @@
         }
       }
 
+    
+      /* ===== SPEAK ON TAP ===== */
+      #panel-reader.tap-tts .sentence {
+        cursor: pointer;
+        border-radius: 10px;
+        transition: background 0.15s ease;
+      }
+      #panel-reader.tap-tts .sentence:hover {
+        background: rgba(26, 90, 122, 0.06);
+      }
+      #panel-reader .sentence.speaking {
+        background: rgba(26, 90, 122, 0.14);
+      }
+
+      .voice-picker {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        color: #2a4a5a;
+        flex-shrink: 0;
+      }
+      .voice-picker select {
+        font-family: inherit;
+        font-size: 12px;
+        padding: 3px 6px;
+        border-radius: 8px;
+        border: 1px solid #b8c8d8;
+        background: #fff;
+        color: inherit;
+        max-width: 9rem;
+      }
+      .voice-picker select:disabled { opacity: 0.55; }
     </style>
 
     <noscript>
@@ -1984,6 +2017,7 @@
         .qa-item .answer {
           display: inline-flex !important;
         }
+      
       </style>
     </noscript>
   </head>
@@ -2052,6 +2086,24 @@
         >
           漢 <span class="cnt" id="kanjiCount">0/0</span>
         </button>
+
+        <span class="sep">|</span>
+
+        <span class="sep">|</span>
+
+        <div class="control-item">
+          <label title="Click any sentence in the reader to hear it">
+            <input type="checkbox" id="tapTtsToggle" />
+            <span>🔊<span class="en-label">(Speak on tap)</span></span>
+          </label>
+        </div>
+
+        <span class="sep">|</span>
+
+        <label class="voice-picker" title="Speech voice">
+          <span>🗣</span>
+          <select id="voiceSelect" aria-label="Speech voice"></select>
+        </label>
 
         <span class="sep">|</span>
 
@@ -2587,7 +2639,7 @@
           >、<ruby>魚<rt>さかな</rt></ruby
           >つりに<ruby>行<rt>い</rt></ruby
           >くからです。
-          <div class="translation">Because I'm going fishing today.</div>
+          <div class="translation">Because he was going fishing today.</div>
           <button class="speaker-btn" data-tts="今日、魚つりに行くからです。">
             🔊
           </button>
@@ -2603,7 +2655,7 @@
           >りへは<ruby>何<rt>なに</rt></ruby
           >で<ruby>行<rt>い</rt></ruby
           >きますか？
-          <span class="q-translation">(How do you go fishing?)</span>
+          <span class="q-translation">(How does the author go fishing?)</span>
           <button
             class="speaker-btn"
             data-tts="問2. 魚釣りへは何で行きますか？"
@@ -2615,7 +2667,7 @@
           <ruby>車<rt>くるま</rt></ruby
           >で<ruby>行<rt>い</rt></ruby
           >きます。
-          <div class="translation">I go by car.</div>
+          <div class="translation">He goes by car.</div>
           <button class="speaker-btn" data-tts="車で行きます。">🔊</button>
         </div>
       </div>
@@ -2713,7 +2765,7 @@
           >6. どこで<ruby>魚<rt>さかな</rt></ruby
           ><ruby>釣<rt>つ</rt></ruby
           >りをしますか？
-          <span class="q-translation">(Where do you go fishing?)</span>
+          <span class="q-translation">(Where does the author go fishing?)</span>
           <button class="speaker-btn" data-tts="問6. どこで魚釣りをしますか？">
             🔊
           </button>
@@ -2722,7 +2774,7 @@
           <ruby>海<rt>うみ</rt></ruby
           >で<ruby>魚<rt>さかな</rt></ruby
           >つりをします。
-          <div class="translation">I go fishing at the sea.</div>
+          <div class="translation">He goes fishing at the sea.</div>
           <button class="speaker-btn" data-tts="海で魚つりをします。">
             🔊
           </button>
@@ -2790,7 +2842,7 @@
           >るのを<ruby>静<rt>しず</rt></ruby
           >かに<ruby>待<rt>ま</rt></ruby
           >ちました。
-          <div class="translation">I waited quietly for the fish to come.</div>
+          <div class="translation">He waited quietly for the fish to come.</div>
           <button class="speaker-btn" data-tts="魚が来るのを静かに待ちました。">
             🔊
           </button>
@@ -2820,7 +2872,7 @@
           <ruby>悲<rt>かな</rt></ruby
           >しい<ruby>気持<rt>きも</rt></ruby
           >ちです。
-          <div class="translation">I feel sad.</div>
+          <div class="translation">He feels sad.</div>
           <button class="speaker-btn" data-tts="悲しい気持ちです。">🔊</button>
         </div>
       </div>
@@ -2851,7 +2903,7 @@
           >れなかったから。 ②<ruby>お腹<rt>なか</rt></ruby
           >がすいたから。
           <div class="translation">
-            ① Because I didn't catch any fish. ② Because I got hungry.
+            ① because he didn't catch any fish ② because he got hungry
           </div>
           <button
             class="speaker-btn"
@@ -2886,7 +2938,7 @@
           >も<ruby>海<rt>うみ</rt></ruby
           >が<ruby>好<rt>す</rt></ruby
           >きだから。
-          <div class="translation">Because my son also likes the sea.</div>
+          <div class="translation">Because his son also likes the sea.</div>
           <button class="speaker-btn" data-tts="息子も海が好きだから。">
             🔊
           </button>
@@ -2940,7 +2992,7 @@
           <ruby>魚<rt>さかな</rt></ruby
           >の<ruby>料理<rt>りょうり</rt></ruby
           >です。
-          <div class="translation">It's a fish dish.</div>
+          <div class="translation">It was a fish dish.</div>
           <button class="speaker-btn" data-tts="魚の料理です。">🔊</button>
         </div>
       </div>
@@ -2953,7 +3005,7 @@
           >はどこで<ruby>手<rt>て</rt></ruby
           >に<ruby>入<rt>い</rt></ruby
           >れましたか？
-          <span class="q-translation">(Where did you get the fish?)</span>
+          <span class="q-translation">(Where did the author get the fish?)</span>
           <button
             class="speaker-btn"
             data-tts="問14. 魚はどこで手に入れましたか？"
@@ -2965,7 +3017,7 @@
           <ruby>お店<rt>みせ</rt></ruby
           >で<ruby>買<rt>か</rt></ruby
           >いました。
-          <div class="translation">I bought it at the store.</div>
+          <div class="translation">He bought it at the store.</div>
           <button class="speaker-btn" data-tts="お店で買いました。">🔊</button>
         </div>
       </div>
@@ -2998,7 +3050,7 @@
           >びましょう」と<ruby>言<rt>い</rt></ruby
           >いました。
           <div class="translation">
-            I said, "Next time, let's play together at the sea."
+            He said, "Next time, let's play together at the sea."
           </div>
           <button
             class="speaker-btn"
@@ -3040,7 +3092,7 @@
           >の3<ruby>人<rt>にん</rt></ruby
           >です。
           <div class="translation">
-            It's a family of three. The writer (father), wife (mother), and son
+            It's a family of three. The author (father), wife (mother), and son
             — three people.
           </div>
           <button
@@ -3313,6 +3365,7 @@
     </div>
 
     <!-- ===== JAVASCRIPT ===== -->
+    <script src="voice.js"></script>
     <script>
       (function () {
         "use strict";
@@ -3835,6 +3888,62 @@
           }
 
           return { question: questionText, answer: answerText };
+        }
+
+        // ===== SPEAK ON TAP =====
+        // A mode rather than a button per sentence: with it on, clicking a line
+        // reads it, and the audio file stays the primary listening path.
+        const TAP_TTS_KEY = "fishing.tapTts";
+        const tapTtsToggle = document.getElementById("tapTtsToggle");
+        const readerPanel = document.getElementById("panel-reader");
+
+        function tapTtsOn() {
+          return !!(tapTtsToggle && tapTtsToggle.checked);
+        }
+
+        function applyTapTts() {
+          if (!readerPanel) return;
+          readerPanel.classList.toggle("tap-tts", tapTtsOn());
+        }
+
+        /** The Japanese of one sentence, without its translation or readings. */
+        function sentenceSpeechText(el) {
+          const clone = el.cloneNode(true);
+          clone.querySelectorAll(".translation, rt, button").forEach(function (n) {
+            n.remove();
+          });
+          return (clone.textContent || "").replace(/\s+/g, "").trim();
+        }
+
+        if (tapTtsToggle) {
+          try {
+            tapTtsToggle.checked = localStorage.getItem(TAP_TTS_KEY) === "1";
+          } catch (e) {
+            tapTtsToggle.checked = false;
+          }
+          applyTapTts();
+          tapTtsToggle.addEventListener("change", function () {
+            try {
+              localStorage.setItem(TAP_TTS_KEY, tapTtsToggle.checked ? "1" : "0");
+            } catch (e) {
+              /* storage disabled: the toggle still works for this visit */
+            }
+            applyTapTts();
+          });
+        }
+
+        if (readerPanel) {
+          readerPanel.addEventListener("click", function (event) {
+            if (!tapTtsOn()) return;
+            if (event.target.closest("button, a, input, select, .translation")) return;
+            const sentence = event.target.closest(".sentence");
+            if (!sentence) return;
+            const text = sentenceSpeechText(sentence);
+            if (!text) return;
+            speakText(text, function () {
+              sentence.classList.remove("speaking");
+            }, sentence);
+          });
         }
 
         function speakAllItems() {
