@@ -2072,6 +2072,36 @@
           gap: 6px 8px;
         }
       }
+    
+      /* The reading bar and the tabs are one sticky block: the tabs sit under
+         the toggles instead of at a measured offset that can drift. */
+      .sticky-stack {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: #ffffff;
+        margin-bottom: 18px;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .sticky-stack.is-stuck {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .sticky-stack .reading-bar {
+        position: static;
+        top: auto;
+        z-index: auto;
+        margin-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .sticky-stack .tab-bar {
+        position: static;
+        top: auto;
+        z-index: auto;
+        margin-bottom: 0;
+      }
     </style>
 
     <noscript>
@@ -2082,6 +2112,7 @@
         .qa-item .answer {
           display: inline-flex !important;
         }
+      
       
       
       </style>
@@ -2171,6 +2202,7 @@
     <div class="stuck-sentinel" id="stuckSentinel" aria-hidden="true"></div>
 
     <!-- ===== READING BAR (sticks while you read) ===== -->
+    <div class="sticky-stack" id="stickyStack">
     <div class="controls-group reading-bar" id="readingBar">
       <div class="control-item">
         <label>
@@ -2262,6 +2294,7 @@
         <span class="tab-en">Vocabulary</span>
       </button>
     </nav>
+    </div>
 
     <!-- ===== MAIN CONTENT (Reader) ===== -->
     <section
@@ -3641,13 +3674,6 @@
         const tabScroll = {};
         let activeTab = "reader";
 
-        function setHeaderHeightVar() {
-          if (!headerEl) return;
-          document.documentElement.style.setProperty(
-            "--header-h",
-            headerEl.offsetHeight + "px",
-          );
-        }
 
         function activateTab(name, options) {
           if (!tabPanels[name] || name === activeTab) return;
@@ -3704,11 +3730,6 @@
           });
         });
 
-        window.addEventListener("resize", setHeaderHeightVar);
-        if (headerEl && typeof ResizeObserver !== "undefined") {
-          new ResizeObserver(setHeaderHeightVar).observe(headerEl);
-        }
-        setHeaderHeightVar();
 
         const hashTab = (window.location.hash || "").replace("#", "");
         if (tabPanels[hashTab]) {
@@ -4013,12 +4034,12 @@
         // A one-pixel sentinel above the bar is what actually scrolls away; the
         // bar itself never changes height, so nothing reflows as it sticks.
         (function stuckShadow() {
-          const bar = document.getElementById("readingBar");
+          const stack = document.getElementById("stickyStack");
           const sentinel = document.getElementById("stuckSentinel");
-          if (!bar || !sentinel || !("IntersectionObserver" in window)) return;
+          if (!stack || !sentinel || !("IntersectionObserver" in window)) return;
           new IntersectionObserver(
             function (entries) {
-              bar.classList.toggle("is-stuck", !entries[0].isIntersecting);
+              stack.classList.toggle("is-stuck", !entries[0].isIntersecting);
             },
             { threshold: 0 },
           ).observe(sentinel);
