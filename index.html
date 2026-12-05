@@ -3394,9 +3394,9 @@
             if (!readings[base] && rt) readings[base] = rt.textContent.trim();
           });
 
-          const entries = Object.keys(readings).sort(function (a, b) {
-            return a.localeCompare(b, "ja");
-          });
+          // Document order: the bank follows the story, so marking them runs with
+          // the reading instead of a collation nobody chose.
+          const entries = Object.keys(readings);
           if (!entries.length) return;
 
           const known = {};
